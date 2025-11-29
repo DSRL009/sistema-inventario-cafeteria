@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<h2>Historial de Ventas</h2>
+
+<table border="1" id="tablaHistorial">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Boleta</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script src="./js/api.js"></script>
+<script>
+    async function cargarHistorial() {
+        const ventas = await apiGET("/ventas");
+
+        const tbody = document.querySelector("#tablaHistorial tbody");
+        tbody.innerHTML = "";
+
+        ventas.forEach(v => {
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${new Date(v.fecha).toLocaleString()}</td>
+                <td>${v.idCliente?.nombre || "Cliente eliminado"}</td>
+                <td>S/. ${v.montoTotal}</td>
+                <td><a href="boleta.html?id=${v._id}">📄 Ver</a></td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    cargarHistorial();
+</script>
+
+</body>
+</html>

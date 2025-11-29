@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Productos</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <h1>CRUD Productos</h1>
+    <a href="index.html">⬅ Volver</a>
+
+    <h3>Crear producto</h3>
+
+    <p>
+        <label>Nombre:</label>
+        <input id="nombre" placeholder="Nombre">
+    </p>
+
+    <p>
+        <label>Precio:</label>
+        <input id="precio" type="number" placeholder="Precio">
+    </p>
+
+    <p>
+        <label>Stock inicial:</label>
+        <input id="stock" type="number" placeholder="Stock">
+    </p>
+
+    <p>
+        <label>Categoría:</label>
+        <select id="selectCategoria">
+            <option value="" disabled selected>Seleccione categoría</option>
+        </select>
+    </p>
+
+    <button onclick="crearProducto()">Crear producto</button>
+
+    <h3>Lista de productos</h3>
+    <table border="1" id="tabla">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ventas</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<h3>Registrar nueva venta</h3>
+
+<p>
+    <label>Cliente:</label>
+    <select id="selectCliente"></select>
+</p>
+
+<p>
+    <label>Producto:</label>
+    <select id="selectProducto"></select>
+
+    <label>Cantidad:</label>
+    <input id="cantidad" type="number">
+
+    <label>Precio:</label>
+    <input id="precio" type="number" disabled>
+
+    <button onclick="agregarAlCarrito()">Agregar al carrito</button>
+</p>
+
+<h3>Carrito</h3>
+<table border="1" id="tablaCarrito">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<br>
+<button onclick="crearVenta()">Registrar Venta</button>
+
+<hr>
+
+<!-- ============================ -->
+<!--     LISTADO DE VENTAS       -->
+<!-- ============================ -->
+
+<h3>Listado de Ventas</h3>
+
+<table border="1" id="tablaVentas">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Boleta</th>
+            <th>Eliminar</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<!-- 🟢 SCRIPTS -->
+<script src="./js/api.js"></script>
+<script src="./js/ventas.js"></script>
+
+</body>
+</html>

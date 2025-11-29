@@ -1,0 +1,137 @@
+/* ===========================
+   PALETA DE COLORES ORGÁNICA
+   =========================== */
+
+:root {
+    --fondo: #f5f2ea;
+    --cafe: #c6a984;
+    --verde: #4c6444;
+    --verde-clarito: #7b9e6d;
+    --texto: #2f2f2f;
+    --blanco: #ffffff;
+    --borde: #d7ccb8;
+}
+
+/* ===========================
+   ESTILOS GENERALES
+   =========================== */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: var(--verde);
+}
+
+a {
+    color: var(--verde-clarito);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    background-color: var(--verde);
+    color: var(--blanco);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--verde-clarito);
+}
+
+/* ===========================
+   TABLAS BONITAS
+   =========================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanco);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+th {
+    background-color: var(--verde);
+    color: var(--blanco);
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--borde);
+}
+
+tr:nth-child(even) {
+    background-color: #f9f6f0;
+}
+
+/* ===========================
+   FORMULARIOS
+   =========================== */
+
+input, select {
+    padding: 8px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    margin: 4px 0;
+}
+
+input:focus, select:focus {
+    outline: 2px solid var(--verde-clarito);
+}
+
+/* ===========================
+   CONTENEDORES
+   =========================== */
+
+.container {
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   BOTONES EXTRA
+   =========================== */
+
+.btn-danger {
+    background-color: #b35454;
+}
+
+.btn-danger:hover {
+    background-color: #d46a6a;
+}
+
+.btn-secondary {
+    background-color: var(--cafe);
+}
+
+.btn-secondary:hover {
+    background-color: #b99770;
+}
+
+/* ===========================
+   TABLAS EN BOLETA
+   =========================== */
+
+.boleta-table {
+    width: 60%;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}

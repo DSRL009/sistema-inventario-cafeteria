@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Boleta de Venta</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <h2>Boleta de Venta</h2>
+
+    <div id="contenidoBoleta"></div>
+
+    <br>
+    <button onclick="window.print()">Imprimir PDF</button>
+
+    <script src="./js/api.js"></script>
+
+    <script>
+        async function cargarBoleta() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const idVenta = urlParams.get("id");
+
+            if (!idVenta) {
+                document.getElementById("contenidoBoleta").innerHTML =
+                    "<p>Error: No se recibió el ID de la venta</p>";
+                return;
+            }
+
+            // Obtener venta ya unificada por tu backend corregido
+            const venta = await apiGET(`/ventas/${idVenta}`);
+
+            let html = `
+                <strong>Fecha:</strong> ${new Date(venta.fecha).toLocaleString()}<br>
+                <strong>Cliente:</strong> ${venta.idCliente?.nombre}<br>
+                <strong>Monto Total:</strong> S/. ${venta.montoTotal}<br><br>
+
+                <h3>Detalles:</h3>
+                <table border="1">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                        <th>Total</th>
+                    </tr>
+            `;
+
+            venta.detalles.forEach(d => {
+                html += `
+                    <tr>
+                        <td>${d.nombreProducto}</td>
+                        <td>${d.cantidad}</td>
+                        <td>${d.precioUnitario}</td>
+                        <td>${d.total}</td>
+                    </tr>
+                `;
+            });
+
+            html += "</table>";
+
+            document.getElementById("contenidoBoleta").innerHTML = html;
+        }
+
+        cargarBoleta();
+    </script>
+</body>
+</html>

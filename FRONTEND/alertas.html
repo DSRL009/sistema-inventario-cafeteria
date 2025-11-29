@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Alertas de Stock</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+    <h1>Alertas de Stock</h1>
+    <a href="index.html">⬅ Volver al menú</a>
+
+    <table border="1" id="tablaAlertas">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Stock Actual</th>
+                <th>Stock Mínimo</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- IMPORTANTE: api.js primero -->
+    <script src="js/api.js"></script>
+    <script src="js/alertas.js"></script>
+
+</body>
+</html>
